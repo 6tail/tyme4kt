@@ -59,6 +59,14 @@ class SolarWeek(
         return SolarWeek(w.year, w.month, w.index, start)
     }
 
+    override fun equals(other: Any?): Boolean {
+        return other is SolarWeek && firstDay == other.firstDay
+    }
+
+    override fun hashCode(): Int {
+        return firstDay.hashCode()
+    }
+
     /**
      * 本周第1天
      */

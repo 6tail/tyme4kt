@@ -65,7 +65,7 @@ class SixtyCycleHour(private var solarTime: SolarTime): AbstractTyme() {
         }
         val term: SolarTerm = solarTime.getTerm()
         var index: Int = term.index - 3
-        if (index < 0 && term.getJulianDay().getSolarTime().isAfter(SolarTerm(solarYear, 3).getJulianDay().getSolarTime())) {
+        if (index < 0 && term.getJulianDay().getSolarTime().isAfter(springSolarTime)) {
             index += 24
         }
         val d: SixtyCycle = lunarDay.getSixtyCycle()
@@ -123,7 +123,7 @@ class SixtyCycleHour(private var solarTime: SolarTime): AbstractTyme() {
      * @return 黄道黑道十二神
      */
     fun getTwelveStar(): TwelveStar {
-        return TwelveStar(hour.getEarthBranch().index + (8 - day.getEarthBranch().index % 6) * 2)
+        return TwelveStar.fromHour(day, hour)
     }
 
     /**

@@ -1,7 +1,5 @@
 package com.tyme.unit
 
-import kotlin.math.ceil
-
 /**
  * 抽象月
  *
@@ -23,7 +21,7 @@ abstract class AbstractMonth(year: Int, month: Int): MonthUnit(year, month) {
      * @return 周数
      */
     fun getWeekCount(start: Int): Int {
-        return ceil((indexOf(firstDay.getWeek().index - start, 7) + dayCount) / 7.0).toInt()
+        return (indexOf(firstDay.getWeek().index - start, 7) + dayCount + 6) / 7
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.tyme.culture.star.twelve
 
 import com.tyme.LoopTyme
+import com.tyme.sixtycycle.SixtyCycle
 import kotlin.jvm.JvmStatic
 
 /**
@@ -37,6 +38,21 @@ class TwelveStar: LoopTyme {
         @JvmStatic
         fun fromName(name: String): TwelveStar {
             return TwelveStar(name)
+        }
+
+        @JvmStatic
+        fun fromSixtyCycle(parent: SixtyCycle, base: SixtyCycle): TwelveStar {
+            return fromIndex(base.getEarthBranch().index + (8 - parent.getEarthBranch().index % 6) * 2)
+        }
+
+        @JvmStatic
+        fun fromDay(month: SixtyCycle, day: SixtyCycle): TwelveStar {
+            return fromSixtyCycle(month, day)
+        }
+
+        @JvmStatic
+        fun fromHour(day: SixtyCycle, hour: SixtyCycle): TwelveStar {
+            return fromSixtyCycle(day, hour)
         }
     }
 }

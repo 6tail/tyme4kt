@@ -4,8 +4,10 @@ import com.tyme.LoopTyme
 import com.tyme.culture.Animal
 import com.tyme.culture.Land
 import com.tyme.culture.Luck
+import com.tyme.culture.Week
 import com.tyme.culture.Zone
 import com.tyme.culture.star.seven.SevenStar
+import com.tyme.sixtycycle.SixtyCycle
 import kotlin.jvm.JvmStatic
 
 /**
@@ -78,6 +80,11 @@ class TwentyEightStar: LoopTyme {
         @JvmStatic
         fun fromName(name: String): TwentyEightStar {
             return TwentyEightStar(name)
+        }
+
+        @JvmStatic
+        fun fromDay(day: SixtyCycle, week: Week): TwentyEightStar {
+            return fromIndex(10 + 8 * week.index - 7 * day.getEarthBranch().index)
         }
     }
 }

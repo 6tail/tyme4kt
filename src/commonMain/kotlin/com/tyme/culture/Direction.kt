@@ -1,6 +1,7 @@
 package com.tyme.culture
 
 import com.tyme.LoopTyme
+import com.tyme.sixtycycle.SixtyCycle
 import kotlin.jvm.JvmStatic
 
 /**
@@ -49,6 +50,18 @@ class Direction: LoopTyme {
         @JvmStatic
         fun fromName(name: String): Direction {
             return Direction(name)
+        }
+
+        @JvmStatic
+        fun monthJupiter(month: SixtyCycle): Direction {
+            val n: Int = intArrayOf(7, -1, 1, 3)[month.getEarthBranch().next(-2).index % 4]
+            return if (n == -1) month.getHeavenStem().getDirection() else Direction(n)
+        }
+
+        @JvmStatic
+        fun dayJupiter(yearJupiter: Direction, day: SixtyCycle): Direction {
+            val index: Int = day.index
+            return if (index % 12 < 6) Element(index / 12).getDirection() else yearJupiter
         }
     }
 }
