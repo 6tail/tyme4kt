@@ -86,9 +86,17 @@ class SolarTime: SecondUnit {
      * @return 节气
      */
     fun getTerm(): SolarTerm {
-        var term: SolarTerm = solarDay.getTerm()
-        if (isBefore(term.getJulianDay().getSolarTime())) {
-            term = term.next(-1)
+        val term: SolarTerm = solarDay.getTerm()
+        val precise: JulianDay = term.getJulianDay()
+        if (isBefore(precise.getSolarTime())) {
+            return term.next(-1)
+        }
+        val current: Double = getJulianDay().day
+        if (current >= precise.day + 14) {
+            val next: SolarTerm = term.next(1)
+            if (current >= next.getJulianDay().day) {
+                return next
+            }
         }
         return term
     }

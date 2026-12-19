@@ -24,4 +24,11 @@ class SolarTimeTest {
         assertEquals("13:05:20", time.getName())
         assertEquals("14:06:01", time.next(3641).getName())
     }
+
+    @Test
+    fun test2() {
+        val time = SolarTime(1883, 10, 8, 23, 30, 0)
+        assertEquals("寒露", time.getTerm().getName())
+        assertEquals("壬戌", time.getLunarHour().getEightChar().month.getName())
+    }
 }
